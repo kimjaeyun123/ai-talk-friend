@@ -207,6 +207,24 @@ input,select,textarea{font:inherit;color:var(--ink)}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;max-width:calc(100% - 32px);box-shadow:var(--shadow)}
+/* ===== PC 배치 (1024px 이상): 오늘의 상황 카드는 왼쪽, 대화는 오른쪽. 폰·태블릿은 그대로 둔다. */
+@media (min-width:1024px){
+  #app{max-width:760px}
+  .top{padding-right:64px} /* 오른쪽 위 노트 모음 버튼 자리 */
+  #app:has(>.topic:not([hidden])){max-width:1120px;display:grid;grid-template-columns:360px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;column-gap:20px}
+  #app:has(>.topic:not([hidden]))>.top{grid-column:1/-1}
+  #app:has(>.topic:not([hidden]))>.topic{grid-column:1;grid-row:2/-1;align-self:start;max-height:calc(100dvh - 110px);margin:16px 0}
+  #app:has(>.topic:not([hidden]))>:is(#chat,#interim,.bottom){grid-column:2}
+  .msg{max-width:72%}
+  .sheet .inner{max-width:760px}
+  .overlay .card{max-width:480px}
+  button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+}
+@media (min-width:1024px) and (hover:hover){
+  .icon:hover,.phr:hover,.words button:hover,.chip:hover,.tools button:hover{background:var(--line)}
+  .mode:hover{box-shadow:0 0 0 2px var(--accent)}
+  .btn:hover,.mic:not(:disabled):hover{filter:brightness(1.06)}
+}
 </style>
 </head>
 <body>
